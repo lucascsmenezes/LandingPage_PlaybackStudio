@@ -1,14 +1,14 @@
 import React, { useState } from 'react';
-import { Heart, Zap, Coffee, Star } from 'lucide-react';
+import { Heart, Zap, Coffee, Music, Rocket } from 'lucide-react';
 import ParallaxWrapper from './ParallaxWrapper';
 import { DonationOption } from '../types';
 import { motion } from 'framer-motion';
 
 const donationOptions: DonationOption[] = [
-  { amount: 15, label: "Entusiasta", popular: false },
-  { amount: 30, label: "Apoiador", popular: true },
-  { amount: 60, label: "Produtor", popular: false },
-  { amount: 120, label: "Patrono", popular: false },
+  { amount: 15, label: "Starter", popular: false },
+  { amount: 30, label: "Pro", popular: true },
+  { amount: 60, label: "Master", popular: false },
+  { amount: 150, label: "Legend", popular: false },
 ];
 
 const Donation: React.FC = () => {
@@ -20,88 +20,84 @@ const Donation: React.FC = () => {
     setSelectedAmount(0);
   };
 
-  const finalAmount = selectedAmount || Number(customAmount) || 0;
-
   return (
-    <section id="donation" className="py-24 md:py-32 relative overflow-hidden bg-slate-950">
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-indigo-900/10 to-transparent pointer-events-none" />
+    <section id="donation" className="py-24 md:py-40 relative overflow-hidden bg-[#050505]">
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0B1C2D]/50 to-transparent pointer-events-none" />
       
       <div className="max-w-5xl mx-auto px-6 sm:px-8">
-        <ParallaxWrapper offset={-40} className="relative z-10">
-          <div className="bg-slate-900/60 backdrop-blur-3xl border border-white/5 rounded-[3rem] p-8 md:p-16 shadow-2xl overflow-hidden relative">
+        <ParallaxWrapper offset={-50} className="relative z-10">
+          <div className="bg-[#1A1A1A]/80 backdrop-blur-3xl border border-[#2E2E2E] rounded-[3.5rem] p-10 md:p-20 shadow-[0_0_100px_rgba(0,0,0,0.5)] overflow-hidden relative">
             
-            {/* Aesthetic Glow */}
-            <div className="absolute -top-24 -right-24 w-64 h-64 bg-indigo-500/10 blur-[80px] rounded-full pointer-events-none" />
+            {/* Corner Light */}
+            <div className="absolute -top-32 -right-32 w-80 h-80 bg-[#00FF9C]/10 blur-[100px] rounded-full pointer-events-none" />
             
             <div className="relative z-10 text-center">
-              <div className="inline-flex items-center justify-center w-20 h-20 bg-indigo-600/10 rounded-3xl mb-10 text-indigo-500 shadow-inner">
-                <Heart className="w-10 h-10 fill-current" />
+              <div className="inline-flex items-center justify-center w-24 h-24 bg-[#00FF9C]/10 rounded-3xl mb-12 text-[#00FF9C] shadow-inner border border-[#00FF9C]/20">
+                <Rocket className="w-12 h-12" />
               </div>
               
-              <h2 className="text-4xl md:text-6xl font-black text-white mb-6 tracking-tight">
-                Mantenha a música viva.
+              <h2 className="text-4xl md:text-7xl font-black text-[#F5F7FA] mb-8 tracking-tighter">
+                Evolua Conosco.
               </h2>
-              <p className="text-slate-400 text-lg md:text-xl mb-12 max-w-2xl mx-auto leading-relaxed">
-                Somos independentes e sem anúncios. Sua doação financia diretamente a infraestrutura de processamento de áudio em tempo real.
+              <p className="text-slate-400 text-xl md:text-2xl mb-16 max-w-2xl mx-auto leading-relaxed font-light">
+                O Playback Multitrack é mantido por desenvolvedores apaixonados por música. Sua contribuição mantém nossos servidores ativos e o áudio fluindo.
               </p>
 
-              {/* Amount Selection Grid */}
-              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-10">
+              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-4 gap-5 md:gap-8 mb-12">
                 {donationOptions.map((option) => (
                   <motion.button
                     key={option.amount}
-                    whileHover={{ scale: 1.02 }}
-                    whileTap={{ scale: 0.98 }}
+                    whileHover={{ scale: 1.05, y: -5 }}
+                    whileTap={{ scale: 0.95 }}
                     onClick={() => {
                       setSelectedAmount(option.amount);
                       setCustomAmount("");
                     }}
-                    className={`relative p-6 rounded-2xl border-2 transition-all duration-300 flex flex-col items-center justify-center gap-2 ${
+                    className={`relative p-8 rounded-[2rem] border-2 transition-all duration-400 flex flex-col items-center justify-center gap-3 ${
                       selectedAmount === option.amount
-                        ? 'border-indigo-500 bg-indigo-600/20 text-white shadow-[0_0_30px_rgba(79,70,229,0.2)]'
-                        : 'border-white/5 bg-white/5 text-slate-400 hover:border-white/20 hover:bg-white/10'
+                        ? 'border-[#00FF9C] bg-[#00FF9C]/10 text-[#00FF9C] shadow-[0_0_40px_rgba(0,255,156,0.15)]'
+                        : 'border-[#2E2E2E] bg-[#050505] text-slate-500 hover:border-[#00E5FF]/50 hover:text-[#00E5FF]'
                     }`}
                   >
                     {option.popular && (
-                      <span className="absolute -top-3 bg-indigo-500 text-[10px] text-white font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg">
-                        Mais escolhido
+                      <span className="absolute -top-4 bg-[#00FF9C] text-[11px] text-[#050505] font-black uppercase tracking-widest px-4 py-1.5 rounded-full shadow-lg">
+                        POPULAR
                       </span>
                     )}
-                    <span className="text-3xl font-black tracking-tight">R$ {option.amount}</span>
-                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] opacity-60">{option.label}</span>
+                    <span className="text-4xl font-black tracking-tighter">R${option.amount}</span>
+                    <span className="text-xs font-bold uppercase tracking-[0.25em] opacity-60">{option.label}</span>
                   </motion.button>
                 ))}
               </div>
 
               {/* Custom Input */}
-              <div className="mb-12 max-w-sm mx-auto">
+              <div className="mb-14 max-w-md mx-auto">
                 <div className="relative group">
-                  <span className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-500 font-black text-lg group-focus-within:text-indigo-400 transition-colors">R$</span>
+                  <span className="absolute left-8 top-1/2 -translate-y-1/2 text-slate-500 font-black text-xl group-focus-within:text-[#00FF9C] transition-colors">R$</span>
                   <input 
                     type="number"
                     value={customAmount}
                     onChange={handleCustomChange}
-                    placeholder="Outro valor..."
-                    className="w-full bg-slate-950 border-2 border-white/5 rounded-2xl py-5 pl-14 pr-6 text-white text-lg font-bold placeholder-slate-600 focus:outline-none focus:border-indigo-500/50 transition-all shadow-inner"
+                    placeholder="Contribuir com outro valor..."
+                    className="w-full bg-[#050505] border-2 border-[#2E2E2E] rounded-[2rem] py-7 pl-16 pr-8 text-[#F5F7FA] text-xl font-bold placeholder-slate-700 focus:outline-none focus:border-[#00FF9C]/40 transition-all shadow-inner"
                   />
                 </div>
               </div>
 
-              {/* Primary Action */}
-              <button className="group w-full md:w-auto px-16 py-6 bg-white text-slate-950 hover:bg-indigo-50 font-black rounded-2xl text-xl shadow-2xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-3 mx-auto">
-                Confirmar Apoio
-                <Zap className="w-6 h-6 fill-slate-950 transition-transform group-hover:rotate-12" />
+              <button className="group w-full md:w-auto px-20 py-7 bg-[#00E5FF] text-[#050505] hover:bg-[#00FF9C] font-black rounded-[2rem] text-2xl shadow-2xl transition-all hover:scale-105 active:scale-95 flex items-center justify-center gap-4 mx-auto">
+                APOIAR AGORA
+                <Zap className="w-8 h-8 fill-current" />
               </button>
               
-              <div className="mt-16 flex flex-wrap justify-center gap-y-6 gap-x-12">
-                 <div className="flex items-center gap-3 text-slate-500 font-bold text-sm border-r border-white/10 pr-12 last:border-0 last:pr-0">
-                   <Coffee size={18} className="text-indigo-400" /> <span>Equipe Caféinada</span>
+              <div className="mt-20 flex flex-wrap justify-center gap-y-8 gap-x-16 border-t border-[#2E2E2E] pt-12">
+                 <div className="flex items-center gap-4 text-slate-500 font-bold text-sm">
+                   <Music size={20} className="text-[#00FF9C]" /> <span>Processamento Bit-Perfect</span>
                  </div>
-                 <div className="flex items-center gap-3 text-slate-500 font-bold text-sm border-r border-white/10 pr-12 last:border-0 last:pr-0">
-                   <Star size={18} className="text-indigo-400" /> <span>Comunidade Ativa</span>
+                 <div className="flex items-center gap-4 text-slate-500 font-bold text-sm">
+                   <Zap size={20} className="text-[#00E5FF]" /> <span>Alta Disponibilidade</span>
                  </div>
-                 <div className="flex items-center gap-3 text-slate-500 font-bold text-sm">
-                   <Zap size={18} className="text-indigo-400" /> <span>Servidores NVMe</span>
+                 <div className="flex items-center gap-4 text-slate-500 font-bold text-sm">
+                   <Rocket size={20} className="text-[#6C4BFF]" /> <span>Inovação Contínua</span>
                  </div>
               </div>
             </div>

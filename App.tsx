@@ -11,7 +11,7 @@ const App: React.FC = () => {
   const [view, setView] = useState<'home' | 'terms'>('home');
 
   return (
-    <div className="min-h-screen bg-slate-950 text-white selection:bg-indigo-500 selection:text-white overflow-x-hidden">
+    <div className="min-h-screen bg-[#050505] text-[#F5F7FA] selection:bg-[#00E5FF] selection:text-[#050505] overflow-x-hidden">
       <Navbar onNavigate={setView} currentView={view} />
       
       <AnimatePresence mode="wait">
@@ -26,9 +26,9 @@ const App: React.FC = () => {
             <Hero />
             <Features />
             
-            {/* Separator Section */}
-            <div className="py-20 bg-slate-950 flex justify-center items-center overflow-hidden">
-              <div className="h-px w-64 bg-gradient-to-r from-transparent via-indigo-500 to-transparent opacity-30"></div>
+            {/* Technical Separator */}
+            <div className="py-20 bg-[#050505] flex justify-center items-center overflow-hidden">
+              <div className="h-[2px] w-64 bg-gradient-to-r from-transparent via-[#00E5FF] to-transparent opacity-20"></div>
             </div>
             
             <Donation />
